@@ -2,102 +2,233 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+    <article className="bg-stone-100 sm:pt-10 sm:pb-10">
+      <div className="bg-white sm:max-w-3xl sm:rounded-3xl mx-auto">
+        <div className="mx-auto max-w-7xl sm:pt-6 sm:px-6 lg:px-8">
+          <picture>
+            <img
+              src="/images/image-omelette.jpeg"
+              alt="Picture of an omelette"
+              className="sm:rounded-xl"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          </picture>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+        <div className="font-outfit px-10 mt-12 max-w-3xl mx-auto">
+          <h1 className="font-extrabold font-young mb-6 text-stone-900 text-5xl">
+            Simple Omelette Recipe
+          </h1>
+          <p className="font-outfit text-lg text-stone-600 mb-6">
+            An easy and quick dish, perfect for any meal. This classic omelette
+            combines beaten eggs cooked to perfection, optionally filled with
+            your choice of cheese, vegetables, or meats.
+          </p>
+          <SummaryComponent
+            title="Preparation time"
+            total="Approximately 10 minutes"
+            preperation="5 minutes"
+            cooking="5 minutes"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <IngredientComponent
+            title="Ingredients"
+            ingredients={[
+              "2-3 large eggs",
+              "Salt, to taste Pepper, to taste",
+              "1 tablespoon of butter or oil",
+              "Optional fillings: cheese, diced vegetables, cooked meats, herbs",
+            ]}
+          ></IngredientComponent>
+          <hr className="text-stone-150 my-5" />
+          <InstructionsComponent
+            title="Instructions"
+            instructions={[
+              {
+                name: "Beat the eggs:",
+                description:
+                  "In a bowl, beat the eggs with a pinch of salt and pepper until they are well mixed. You can add a tablespoon of water or milk for a fluffier texture.",
+              },
+              {
+                name: "Heat the pan:",
+                description:
+                  "Place a non-stick frying pan over medium heat and add butter or oil.",
+              },
+              {
+                name: "Cook the omelette: ",
+                description:
+                  "Once the butter is melted and bubbling, pour in the eggs. Tilt the pan to ensure the eggs evenly coat the surface.",
+              },
+              {
+                name: "Add fillings (optional):",
+                description:
+                  "When the eggs begin to set at the edges but are still slightly runny in the middle, sprinkle your chosen fillings over one half of the omelette.",
+              },
+              {
+                name: "Fold and serve:",
+                description:
+                  "As the omelette continues to cook, carefully lift one edge and fold it over the fillings. Let it cook for another minute, then slide it onto a plate. ",
+              },
+              {
+                name: "Enjoy:",
+                description:
+                  "Serve hot, with additional salt and pepper if needed.",
+              },
+            ]}
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+          <hr className="text-stone-150 my-5" />
+          <NutritionComponent
+            title="Nutrition"
+            text="Nutrition The table below shows nutritional values per serving without
+          the additional fillings."
+            entries={[
+              { label: "Calories", value: "277kcal" },
+              { label: "Carbs", value: "0g" },
+              { label: "Protein", value: "20g" },
+              { label: "Fat", value: "22g" },
+            ]}
           />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <div className="attribution">
+            Challenge by{" "}
+            <a
+              href="https://www.frontendmentor.io?ref=challenge"
+              target="_blank"
+            >
+              Frontend Mentor
+            </a>
+            . Coded by <a href="#">Your Name Here</a>.
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+interface PlaceHolderProperties {
+  children: React.ReactNode;
+}
+
+interface SummaryProperties {
+  title: string;
+  total: string;
+  preperation: string;
+  cooking: string;
+}
+
+// Reusable Summary Component
+function SummaryComponent({
+  title,
+  total,
+  preperation,
+  cooking,
+}: SummaryProperties) {
+  return (
+    <div className="bg-rose-50 p-4 mb-8 rounded-2xl">
+      <h3 className="text-rose-800 font-semibold text-2xl mb-4">{title}</h3>
+      <ul className="list-disc pl-6 marker:text-rose-800 text-stone-600">
+        <li className="pl-5 pb-2">
+          <div className="flex">
+            <p>
+              <span className="font-bold pr-1">Total:</span>
+              {total}
+            </p>
+          </div>
+        </li>
+        <li className="pl-5 pb-2">
+          <div className="flex">
+            <p className="font-bold pr-1">Preparation:</p>
+            <p>{preperation}</p>
+          </div>
+        </li>
+        <li className="pl-5 pb-2">
+          <div className="flex">
+            <p className="font-bold pr-1">Cooking:</p>
+            <p>{cooking}</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+interface IngredientProperties {
+  title: string;
+  ingredients: string[];
+}
+
+// Reusable Ingredient Component
+function IngredientComponent({ title, ingredients }: IngredientProperties) {
+  return (
+    <div className="max-w-2xs">
+      <h2 className="text-4xl mb-5 font-young text-brown-800">{title}</h2>
+      <ul className="pl-6 font-medium list-disc text-stone-600 marker:text-brown-800">
+        {ingredients.map((str, index) => (
+          <li className="pl-5 pb-2" key={index}>
+            {str}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+interface InstructionComponent {
+  title: string;
+  instructions: Instruction[];
+}
+
+interface Instruction {
+  name: string;
+  description: string;
+}
+
+// Reusable Instructions Component
+function InstructionsComponent({ title, instructions }: InstructionComponent) {
+  return (
+    <div>
+      <h2 className="text-4xl mb-5 font-young text-brown-800">{title}</h2>
+      <ol className="pl-6 font-medium list-decimal text-stone-600 marker:text-brown-800 marker:font-bold">
+        {instructions.map((instruction, index) => (
+          <li key={index} className="pl-5 pb-2">
+            <p>
+              <span className="font-bold">{instruction.name}</span>{" "}
+              {instruction.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+interface NutritionComponent {
+  title: string;
+  text: string;
+  entries: NutritionEntry[];
+}
+
+interface NutritionEntry {
+  label: string;
+  value: string;
+}
+// Reusable Nutrition Component
+function NutritionComponent({ title, text, entries }: NutritionComponent) {
+  return (
+    <div className="mb-10">
+      <h2 className="text-4xl mb-5 font-young text-brown-800">{title}</h2>
+      <p className="text-stone-600 font-medium mb-6">{text}</p>
+      {entries.map((entry, index) => (
+        <div key={index}>
+          <div className="flex">
+            <div className="w-1/2">
+              <p className="pl-10 text-stone-600 font-medium">{entry.label}</p>
+            </div>
+            <div>
+              <p className="pr-10 text-brown-800 font-bold">{entry.value}</p>
+            </div>
+          </div>
+          {index < entries.length - 1 && (
+            <hr className="text-stone-150 my-2 mr-10" />
+          )}
+        </div>
+      ))}
     </div>
   );
 }
